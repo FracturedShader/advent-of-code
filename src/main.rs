@@ -4,6 +4,7 @@ mod year_2022;
 mod year_2023;
 mod year_2024;
 mod year_2025;
+mod year_2026;
 
 fn main() {
     let mut args = std::env::args();
@@ -25,6 +26,7 @@ fn main() {
             (2023, year_2023::DAYS_SOLVED),
             (2024, year_2024::DAYS_SOLVED),
             (2025, year_2025::DAYS_SOLVED),
+            (2026, year_2026::DAYS_SOLVED),
         ] {
             print!(" - {year}: The first ");
 
@@ -47,6 +49,11 @@ fn main() {
         .filter_map(|p| p.parse().ok())
         .collect::<Vec<i32>>();
 
+    if parts.len() != 3 {
+        eprintln!("Expected argument to be YYYY-DD-PP");
+        return;
+    }
+
     let year = parts[0];
     let day = parts[1];
     let part = parts[2];
@@ -57,6 +64,7 @@ fn main() {
         2023 => year_2023::run_solution(day, part),
         2024 => year_2024::run_solution(day, part),
         2025 => year_2025::run_solution(day, part),
+        2026 => year_2026::run_solution(day, part),
         _ => eprintln!("No solutions found for the year {year}"),
     }
 }
